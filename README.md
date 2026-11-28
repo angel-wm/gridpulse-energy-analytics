@@ -25,22 +25,26 @@ To refresh either report, follow the
 
 ## Looker Studio dashboard
 
-The optional browser report uses the free CSV connector. **Overview** brings
-the main indicators together. **Demand patterns** ranks the ten largest daily
-peaks and profiles demand by local hour. **Forecast diagnostics** compares
-monthly error and signed bias, shows the share of overforecasts by local hour,
-and counts hours without paired observations.
+The optional browser report uses the free CSV connector.
+
+### Overview
+
+The main demand and forecast indicators, with monthly demand and hourly error.
 
 ![Looker Studio overview with ERCO demand and forecast indicators](docs/assets/gridpulse-looker-overview.jpg)
 
-<details>
-<summary>See the demand and forecast detail pages</summary>
+### Demand patterns
+
+The ten largest daily peaks and the demand profile by local hour.
 
 ![Looker Studio demand page with the top ten peak dates and the 24-hour demand profile](docs/assets/gridpulse-looker-demand.jpg)
 
-![Looker Studio forecast diagnostics with monthly MAE and bias and the hourly share of overforecasts](docs/assets/gridpulse-looker-forecast.jpg)
+### Forecast diagnostics
 
-</details>
+Monthly error and signed bias, the hourly share of overforecasts, and hours
+without paired observations.
+
+![Looker Studio forecast diagnostics with monthly MAE and bias and the hourly share of overforecasts](docs/assets/gridpulse-looker-forecast.jpg)
 
 See the [Looker Studio build and refresh guide](docs/handoffs/phase-9-looker-studio.md)
 and the [report review](docs/validation/phase-9-looker-studio.md#november-28-portfolio-review).

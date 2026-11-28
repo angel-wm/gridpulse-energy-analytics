@@ -27,22 +27,26 @@ Para actualizar cualquiera de los dos, sigue la
 
 ## Panel de Looker Studio
 
-El informe usa el conector gratuito de CSV. **Overview** reúne los indicadores
-principales. **Demand patterns** muestra las diez fechas con los mayores
-picos horarios de demanda y el perfil por hora local. **Forecast diagnostics**
-compara el error absoluto medio y el sesgo mensuales, muestra la proporción
-de sobreestimaciones por hora y cuenta las horas sin ambas mediciones.
+El informe usa el conector gratuito de CSV.
+
+### Overview · Resumen
+
+Indicadores principales, demanda mensual y error del pronóstico por hora.
 
 ![Resumen de demanda y precisión del pronóstico de ERCO en Looker Studio](docs/assets/gridpulse-looker-overview.jpg)
 
-<details>
-<summary>Ver las páginas de demanda y diagnóstico del pronóstico</summary>
+### Demand patterns · Patrones de demanda
+
+Las diez fechas con los mayores picos horarios y el perfil de demanda por hora local.
 
 ![Ranking de picos diarios y perfil de demanda por hora](docs/assets/gridpulse-looker-demand.jpg)
 
-![Error y sesgo mensuales y proporción de sobreestimaciones por hora](docs/assets/gridpulse-looker-forecast.jpg)
+### Forecast diagnostics · Diagnóstico del pronóstico
 
-</details>
+Error absoluto medio y sesgo mensuales, proporción de sobreestimaciones por hora
+y recuento de horas sin ambas mediciones.
+
+![Error y sesgo mensuales y proporción de sobreestimaciones por hora](docs/assets/gridpulse-looker-forecast.jpg)
 
 Consulta la [guía de Looker Studio](docs/handoffs/phase-9-looker-studio.md)
 y la [revisión del informe](docs/validation/phase-9-looker-studio.md#november-28-portfolio-review).
