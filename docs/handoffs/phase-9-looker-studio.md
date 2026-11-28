@@ -8,10 +8,19 @@ USD 0 cost constraint. Track closure in [GRID-10](https://angel231995.atlassian.
 ## Delivery
 
 The owner account holds **GridPulse | ERCO demand and forecast accuracy**
-in Google Data Studio. The report contains four KPI cards, two 24-hour tables
-with bars, and controls for reporting date and local start hour. The
+in Google Data Studio. Three tabs organize the report by analytical question.
+
+| Page | What it shows | Data Studio techniques |
+| --- | --- | --- |
+| Overview | Four KPIs, monthly demand, and forecast error by hour | Calculated fields, scorecards, line and column charts |
+| Demand patterns | Ten dates with the highest observed daily peaks, the 24-hour demand profile, and hours and days at or above 75 GW | Top N table, sorting on an aggregate, conditional counts, distinct dates |
+| Forecast diagnostics | Monthly MAE and signed bias on one MW axis, overforecast share by hour, WAPE, and unpaired hours | Two-series chart, paired-hour calculations, percentage formatting, reference line |
+
+Each page has reporting-date and local start-hour controls. The
 [validation record](../validation/phase-9-looker-studio.md) contains the measured
 Power BI parity and the isolated append and replacement results.
+[Portfolio screenshots](../../README.md#looker-studio-dashboard) show the
+unfiltered view of each page.
 
 ## Rebuild and refresh
 
@@ -25,7 +34,7 @@ Power BI parity and the isolated append and replacement results.
 3. Recreate or rebind the report from that source and compare the four report
    selections against the [validation record](../validation/phase-9-looker-studio.md#results-in-data-studio).
    Use the text `reporting_date` for the date-prefix filter and numeric
-   `local_start_hour` for the hour selection and both table dimensions.
+   `local_start_hour` for the hour selection and the forecast error chart.
 
 | Report field | Calculation |
 | --- | --- |
@@ -33,9 +42,25 @@ Power BI parity and the isolated append and replacement results.
 | Mean absolute error (MW) | `AVG(CASE WHEN paired_hour = 1 THEN CAST(absolute_error_mw AS NUMBER) END)` |
 | Signed forecast bias (MW) | `AVG(CASE WHEN paired_hour = 1 THEN CAST(forecast_error_mw AS NUMBER) END)` |
 | Paired coverage (%) | `100 * AVG(paired_hour)` |
-| Mean observed demand by hour (MW) | `AVG(CASE WHEN demand_mw != "" THEN CAST(demand_mw AS NUMBER) END)` grouped by `local_start_hour` |
+| Mean observed demand by month (MW) | `AVG(CASE WHEN demand_mw != "" THEN CAST(demand_mw AS NUMBER) END)` grouped by `SUBSTR(reporting_date, 1, 7)` |
 | Forecast MAE by hour (MW) | Mean absolute error grouped by `local_start_hour` |
+| Daily peak (MW) | Maximum observed demand grouped by `reporting_date`. Sort descending and keep the top ten. |
+| Mean demand by hour (MW) | Mean observed demand grouped by `local_start_hour` |
+| Hours and days at or above 75 GW | Count rows or distinct reporting dates meeting `CAST(demand_mw AS NUMBER) >= 75000` |
+| Weighted absolute percentage error (WAPE) | 100 times the sum of absolute forecast errors divided by the sum of observed demand, using paired hours |
+| Unpaired hours | `SUM(1 - paired_hour)` |
+| Overforecast share | Percentage of paired hours with strictly positive signed forecast error. Compare by local hour to a 50% reference line. |
 
-Both hourly tables sort `local_start_hour` ascending. The report displays the
-historical period and source snapshot date. Replacing the source requires an
-explicit import. The CSV and account-owned report assets stay outside Git.
+Sort months and local hours ascending. Keep the Overview forecast MAE axis on
+automatic so date filters can display errors above the full-history scale.
+For demand charts and the peak ranking, include numeric `demand_mw` values
+only. The 75 GW counts return zero when demand is observed and no selected
+hour reaches the threshold. Both cards display **No data** when the selection
+contains no demand measurements.
+Filter forecast charts to `paired_hour = 1`, including the chart with the 50%
+reference, while keeping the coverage and unpaired-hour cards on all selected hours.
+
+Use the standard chart renderer if the Modern charts preview leaves charts
+blank. The report shows the historical period and source snapshot date.
+Refreshing the source requires an explicit import. The CSV and editable
+account-owned report stay outside Git.

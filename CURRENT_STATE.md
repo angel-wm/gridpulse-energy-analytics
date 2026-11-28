@@ -19,6 +19,8 @@ Published implementation:
 Local bootstrap, GitHub Actions checks, pilot and historical ingestion,
 dbt models and tests, query benchmarks, the recovery runbook, and the
 historical Power BI projects, release guide, and portfolio screenshots.
+The optional Looker Studio delivery includes three verified report pages,
+portfolio screenshots, and instructions for rebuilding the CSV connection.
 
 Repository context status:
 The [core release handoff](docs/handoffs/phase-8-release.md) identifies the

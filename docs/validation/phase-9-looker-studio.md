@@ -22,8 +22,8 @@ On November 27, Data Studio accepted one file and detected all 12 columns.
 The initial record-count card returned 26,304 rows. The report's date-prefix
 and local-hour filters updated the cards and both hourly bar tables. The
 tables displayed all 24 hours in the unfiltered view. Standard column charts
-were blank in the browser used for validation, so the report uses native
-tables with bars, which displayed the hour and metric values.
+were blank in that browser session. Native tables with bars displayed the
+hour and metric values during the initial validation.
 
 View-mode results agree at displayed precision with the
 [Power BI validation scenarios](phase-6-power-bi.md#local-report-project).
@@ -40,6 +40,51 @@ Use `2025-03` with **Starts with**, choose **Only** for hour `17`, and use
 hours. Reset between checks. The report identifies the 2023–2025 reporting
 period and November 25, 2026 source verification date. Data Studio's update
 time reflects query execution. The report source is the fixed historical file.
+
+### November 28 report redesign
+
+The dark layout uses a standard line chart for mean observed demand across all
+36 reporting months and standard columns for forecast MAE across all 24 local
+hours. Both rendered in view mode after disabling the Modern charts preview.
+The date filter reduced the line to March 2025, and the hour filter reduced
+the columns to hour 17. The cards continued to agree with the full-history,
+March, hour 17, and unpaired results above. After verifying the filters, the
+report was returned to its unfiltered view.
+
+### November 28 analytical pages
+
+Checked all three tabs in view mode. Overview retained the full-history
+results above. The new results were compared with independent calculations
+from the same fingerprinted CSV.
+
+| Page and selection | Observed result |
+| --- | --- |
+| Demand patterns, full history | Highest daily peak 85,544 MW on 2024-08-20. The ten ranked dates and peaks matched the CSV. Mean demand was 53,165.46 MW, with 1,473 hours across 241 dates at or above 75 GW. The highest hourly mean was 60,674.43 MW at 17:00 CT. |
+| Demand patterns, March 2025 | The first ranked date changed to 2025-03-25. Peak demand was 62,827 MW. The 75 GW counts both returned zero. |
+| Forecast diagnostics, full history | WAPE 2.38%, MAE 1,268.02 MW, signed bias +374.61 MW, and 72 unpaired hours. The two monthly series share a single MW axis. Overforecast share is displayed across 24 hours on a 0–100% axis with a 50% reference. |
+| Forecast diagnostics, March 2025 | WAPE 2.22%, MAE 1,034.65 MW, signed bias +505.58 MW, and zero unpaired hours. |
+| Forecast diagnostics, December 4–6, 2025 | The 72 unpaired hours were counted and the three forecast-error KPIs displayed No data. |
+
+The 75 GW cutoff is an exploratory threshold. WAPE and overforecast share
+are additional Data Studio metrics calculated from the curated export.
+
+### November 28 portfolio review
+
+Compared the view-mode chart data against independent calculations from the
+fingerprinted CSV. All 180 plotted metric values matched at the displayed
+precision across the 36 months and 24 local hours. All ten ranked dates and
+peaks matched. The July 2025 MAE is exactly 1,423.125 MW and displays as
+1,423.13 MW with half-up rounding.
+
+| Review case | Result after correction |
+| --- | --- |
+| Overview filtered to July 8, 2024 | The hourly MAE axis expanded to 15,000 MW and displayed the 13,174 MW value at 12:00 CT. The previous fixed 1,800 MW limit clipped those bars. The day-level mean error was +7,844.25 MW. |
+| Demand patterns filtered to December 4, 2025 | With zero observed demand values, the four cards and Top 10 displayed No data. The ranked row with a null peak was excluded. |
+| Demand patterns filtered to March 2025 | The observed 62,827 MW peak remained visible and both 75 GW counts displayed zero. |
+| Forecast diagnostics filtered to December 4, 2025 | The error cards displayed No data and the unpaired-hour card showed 24. The monthly series and hourly chart had zero data rows, and the hourly chart omitted the 50% reference. |
+
+The [README captures](../../README.md#looker-studio-dashboard) show the
+unfiltered report in reading mode, cropped to the canvas.
 
 ## Refresh and duplicate validation
 

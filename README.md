@@ -3,7 +3,8 @@
 GridPulse is an analytics engineering portfolio project using hourly
 electricity data from **EIA-930** for the ERCO balancing authority in Texas
 from 2023 to 2025. It uses BigQuery Sandbox and dbt Core to validate and model
-the historical data, then delivers interactive reports in Power BI Desktop.
+the historical data. Power BI Desktop provides the core report, and a
+three-page Looker Studio report explores the same verified export.
 
 ## Dashboard
 
@@ -19,6 +20,28 @@ are largest. Both can be filtered by EIA reporting date and local hour.
 [original light design](powerbi/GridPulse.pbip) share the same model.
 To refresh either report, follow the
 [rebuild and refresh guide](docs/phase-8-release.md#reproduce-the-report).
+
+## Looker Studio dashboard
+
+The optional browser report uses the free CSV connector. **Overview** brings
+the main indicators together. **Demand patterns** ranks the ten largest daily
+peaks and profiles demand by local hour. **Forecast diagnostics** compares
+monthly error and signed bias, shows the share of overforecasts by local hour,
+and counts hours without paired observations.
+
+![Looker Studio overview with ERCO demand and forecast indicators](docs/assets/gridpulse-looker-overview.jpg)
+
+<details>
+<summary>See the demand and forecast detail pages</summary>
+
+![Looker Studio demand page with the top ten peak dates and the 24-hour demand profile](docs/assets/gridpulse-looker-demand.jpg)
+
+![Looker Studio forecast diagnostics with monthly MAE and bias and the hourly share of overforecasts](docs/assets/gridpulse-looker-forecast.jpg)
+
+</details>
+
+See the [Looker Studio build and refresh guide](docs/handoffs/phase-9-looker-studio.md)
+and the [report review](docs/validation/phase-9-looker-studio.md#november-28-portfolio-review).
 
 ## Findings
 
