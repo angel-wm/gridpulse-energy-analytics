@@ -1,5 +1,7 @@
 # Phase 8 release validation
 
+[Ver versión en español](../es/validacion.md)
+
 Baseline is the Phase 7 closure `4d95e47`. Validated November 26, 2026.
 
 | Stage | Observed evidence |

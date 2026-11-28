@@ -1,5 +1,7 @@
 # GridPulse — Electricity demand and forecast accuracy
 
+[Ver versión en español](README.es.md)
+
 GridPulse is an analytics engineering portfolio project using hourly
 electricity data from **EIA-930** for the ERCO balancing authority in Texas
 from 2023 to 2025. It uses BigQuery Sandbox and dbt Core to validate and model

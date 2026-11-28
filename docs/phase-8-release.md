@@ -1,5 +1,7 @@
 # Rebuild and inspect GridPulse
 
+[Ver versión en español](es/reproduccion.md)
+
 Start with the screenshots and findings in the [README](../README.md).
 Use the steps below to reproduce the historical report on Windows.
 Plan for Python 3.12, the [pinned dbt dependencies](../requirements-dbt-core.txt),
