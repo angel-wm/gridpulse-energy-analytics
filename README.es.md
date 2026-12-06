@@ -2,6 +2,8 @@
 
 [English](README.md) · **Español**
 
+[![Controles locales de GridPulse en main](https://github.com/angel-wm/gridpulse-energy-analytics/actions/workflows/local-checks.yml/badge.svg?branch=main&event=push)](https://github.com/angel-wm/gridpulse-energy-analytics/actions/workflows/local-checks.yml?query=branch%3Amain+event%3Apush) [![Python 3.12 para los controles locales](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](#flujo-de-datos-y-controles) [![Licencia MIT](https://img.shields.io/badge/Licencia-MIT-blue)](LICENSE)
+
 GridPulse es un proyecto de portafolio de ingeniería analítica que utiliza
 datos horarios de **EIA-930** para el área de balance ERCO, en Texas,
 de 2023 a 2025. BigQuery Sandbox y dbt Core permiten validar y modelar los
