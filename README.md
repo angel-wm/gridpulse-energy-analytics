@@ -10,6 +10,8 @@ from 2023 to 2025. It uses BigQuery Sandbox and dbt Core to validate and model
 the historical data. Power BI Desktop provides the core report, and a
 three-page Looker Studio report explores the same verified export.
 
+**Status: Complete and published.** The [project record](CURRENT_STATE.md) confirms closure of the Power BI release and the three-page Looker Studio report built from the verified CSV export.
+
 ## Dashboard
 
 The two pages answer when demand peaks and where day-ahead forecast errors
