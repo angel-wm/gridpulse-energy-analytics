@@ -11,6 +11,8 @@ datos históricos. Power BI Desktop presenta la entrega principal en dos
 diseños interactivos. Looker Studio explora la misma exportación verificada
 en tres páginas.
 
+**Estado: terminado y publicado.** El [estado del proyecto](CURRENT_STATE.md) confirma el cierre de la entrega en Power BI y del informe de tres páginas de Looker Studio basado en el CSV verificado.
+
 ## Panel de Power BI
 
 Las dos páginas muestran cuándo alcanza su máximo la demanda y dónde se
